@@ -1,0 +1,7 @@
+﻿ID,Estímulo,Esperado,Obtido documental,Conclusão
+T01,"FC03 offset 0, raw 650","65,0%","650 × 0,1 = 65%",Aprovado documental
+T02,FC03 offset 99,Exceção 02,Offset fora do mapa; resposta prevista 02,Aprovado documental
+T03,Qualidade Bad,Rejeitar valor,Regra de rejeição registrada,Aprovado documental
+T04,fabrica/linha1/+/temperatura,Somente temperaturas linha 1,40 comparações de filtros conferidas; filtro específico aceita 2 tópicos,Aprovado documental
+T05,Novo assinante,Último estado retido,"Temperatura, nível e estado com RETAIN e timestamp",Aprovado documental
+T06,HMI tenta publicar,Recusar operação,ACL HMI só autoriza SUBSCRIBE,Aprovado documental

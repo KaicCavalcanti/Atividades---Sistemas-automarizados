@@ -1,0 +1,9 @@
+{
+  "source": "T101",
+  "ts": "2026-11-10T20:00:00Z",
+  "value": 78.4,
+  "unit": "degC",
+  "quality": "GOOD",
+  "alarm": "HIGH",
+  "schemaVersion": 1
+}

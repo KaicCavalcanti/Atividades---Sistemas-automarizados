@@ -1,0 +1,6 @@
+﻿NodeId,BrowseName,Descrição,Tipo,Unidade,AccessLevel,UserAccessLevel,Origem,StatusCode,SourceTimestamp
+ns=2;s=P101.Cmd,StartCommand,Comando bomba,Boolean,-,W,Operador autorizado: W,00001 / FC05,Good se válido; Bad em falha; Uncertain se duvidoso,UTC da origem; preservar em falha e sinalizar dado antigo
+ns=2;s=P101.Run,Running,Estado bomba,Boolean,-,R,R,10001 / FC02,Good se válido; Bad em falha; Uncertain se duvidoso,UTC da origem; preservar em falha e sinalizar dado antigo
+ns=2;s=T101.LevelRaw,LevelRaw,Nível bruto,UInt16,count,R,R,30001 / FC04,Good se válido; Bad em falha; Uncertain se duvidoso,UTC da origem; preservar em falha e sinalizar dado antigo
+ns=2;s=T101.LevelSP,LevelSetpoint,Setpoint de nível,Double,%,RW,Operador: RW; demais: R,40001 / FC03/06,Good se válido; Bad em falha; Uncertain se duvidoso,UTC da origem; preservar em falha e sinalizar dado antigo
+ns=2;s=T101.Temp,Temperature,Temperatura medida,Double,°C,R,R,40002-40003 / FC03,Good se válido; Bad em falha; Uncertain se duvidoso,UTC da origem; preservar em falha e sinalizar dado antigo
