@@ -1,0 +1,15 @@
+digraph TP11 {
+graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.6, ranksep=0.95];
+node [shape=box,style="rounded,filled",color="#36617b",fillcolor="#eaf4fb",fontname="DejaVu Sans",fontsize=12,margin="0.23,0.14"];
+edge [color="#36617b",fontname="DejaVu Sans",fontsize=10,arrowsize=0.75];
+proc [label="PROCESSO\nM1 A1 B1 B2 B3 E0 G1",fillcolor="#d9f5ee"];
+plc [label="CLP\nSAFE RUN STEP_T/A/R\nFAULT M1 Y1 Y2",fillcolor="#dceafe"];
+hmi [label="HMI\nModo Etapa Alarmes",fillcolor="#eae5ff"];
+gw [label="GATEWAY / BROKER\nMQTT sem autoridade de segurança",fillcolor="#fef0d7"];
+hist [label="HISTÓRICO\nEstado Produção Alarmes",fillcolor="#e9f7ea"];
+proc -> plc [label="DI/DO campo (zona OT)"];
+plc -> hmi [label="tags + retorno / rede industrial"];
+plc -> gw [label="telemetria / fronteira de rede"];
+gw -> hist [label="MQTT QoS1 (TLS se implantado)"];
+hmi -> plc [label="comandos autorizados; sem bypass"];
+}

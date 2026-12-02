@@ -1,0 +1,20 @@
+﻿Endereço;Tag;Tipo;Descrição;Estado seguro;Premissas
+I0.0;E0_OK;DI;Emergência normal;0;"Convencao logica didatica: 1=normal; circuito fisico a validar"
+I0.1;G1_OK;DI;Proteção fechada;0;"1=fechada; circuito fisico a validar"
+I0.2;B1;DI;Peça na estação;0;1=peça presente
+I0.3;B2;DI;Cilindro recuado;A confirmar;Depende da montagem
+I0.4;B3;DI;Cilindro avançado;0;1=posição avançada
+Q0.0;M1;DO;Motor esteira;0;Desligado
+Q0.1;Y1;DO;Solenoide avanço;0;Desenergizada
+Q0.2;Y2;DO;Solenoide retorno;0;Desenergizada
+M0.0;SAFE;MEM;Permissivo global;0;E0_OK e G1_OK e sem FAULT
+M0.1;RUN;MEM;Ciclo habilitado;0;Selo condicionado a SAFE
+M0.2;STEP_T;MEM;Transporte;0;Exclusiva
+M0.3;STEP_A;MEM;Avanço;0;Exclusiva
+M0.4;STEP_R;MEM;Retorno;0;Exclusiva
+M0.5;FAULT;MEM;Falha ativa;0;Reset consciente
+—;AUTO;CMD;Modo automático;0;Seleção demonstrativa
+—;MANUAL;CMD;Modo manual;0;Seleção demonstrativa
+—;START;CMD;Pulso de partida;0;Necessita nova ação após reset
+—;STOP;CMD;Parada prioritária;1;Contato de parada lógico
+—;RESET;CMD;Pulso de reset;0;Não aciona RUN

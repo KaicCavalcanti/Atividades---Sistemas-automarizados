@@ -1,0 +1,18 @@
+digraph TP11 {
+graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.6, ranksep=0.95];
+node [shape=box,style="rounded,filled",color="#36617b",fillcolor="#eaf4fb",fontname="DejaVu Sans",fontsize=12,margin="0.23,0.14"];
+edge [color="#36617b",fontname="DejaVu Sans",fontsize=10,arrowsize=0.75];
+e0 [label="E0: PARADO\nSaídas = 0",fillcolor="#e2e8f0"];
+e1 [label="E1: TRANSPORTE\nM1 / STEP_T",fillcolor="#d7fbe8"];
+e2 [label="E2: AVANÇO\nY1 / STEP_A",fillcolor="#dceafe"];
+e3 [label="E3: RETORNO\nY2 / STEP_R",fillcolor="#dceafe"];
+e4 [label="E4: FALHA\nFAULT=1; saídas=0",fillcolor="#fde3e3"];
+e0 -> e1 [label="START + AUTO + SAFE + B2"];
+e1 -> e2 [label="B1"];
+e2 -> e3 [label="B3"];
+e3 -> e1 [label="B2"];
+e1 -> e4 [label="!SAFE / timeout"];
+e2 -> e4 [label="!SAFE / timeout"];
+e3 -> e4 [label="!SAFE / timeout"];
+e4 -> e0 [label="SAFE + RESET (requer novo START)"];
+}

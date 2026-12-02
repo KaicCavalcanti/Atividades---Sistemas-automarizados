@@ -1,0 +1,5 @@
+﻿ID;Criticidade;Pendência;Responsável;Prazo;Situação
+P01;Alta;Construir e exportar Ladder no PLC Simulator Online;Aluno;Antes da entrega;Aberta
+P02;Alta;Executar ao menos quatro testes e anexar capturas;Aluno;Antes da entrega;Aberta
+P03;Média;Validar premissas elétricas e convenção B2;Aluno;Antes da entrega;Aberta
+P04;Média;Validar link público, diagrama e evidências;Aluno;Antes da entrega;Aberta

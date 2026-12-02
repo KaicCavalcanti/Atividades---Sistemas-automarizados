@@ -1,0 +1,7 @@
+﻿ID;Descrição;Implementação;Testes;Status
+R01;M1 somente com emergência normal E0_OK e proteção fechada G1_OK;SAFE, RUN, M1;T01, T03;Especificado
+R02;B1 detecta peça: M1 para e A1 avança;STEP_T, STEP_A, Y1;T02;Especificado
+R03;B3 leva ao retorno e B2 libera novo transporte;STEP_A, STEP_R, Y2;T02, T07;Especificado
+R04;Comandos manuais individuais com intertravamentos e SAFE;MANUAL, SAFE, Y1, Y2;T08;Especificado
+R05;Falha de sensor ou timeout: estado seguro e alarme;TON_A, TON_R, FAULT;T04;Especificado
+R06;Retorno de falha exige reset e novo start;FAULT, RUN, START;T05;Especificado

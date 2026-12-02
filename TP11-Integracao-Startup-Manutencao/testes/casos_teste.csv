@@ -1,0 +1,9 @@
+﻿ID;Versão testada;Pré-condição;Estímulo;Resultado esperado;Resultado obtido;Evidência;Conclusão
+T01;v1.0.0 - especificação;"SAFE=1; B2=1; AUTO; sem FAULT";Pulso START;STEP_T=1, M1=1, etapas exclusivas;PENDENTE DE EXECUÇÃO;PENDENTE: captura do PLC Simulator Online;NÃO EXECUTADO
+T02;v1.0.0 - especificação;E1 ativo;Ativar B1;"M1=0; STEP_A=1; Y1=1";PENDENTE DE EXECUÇÃO;PENDENTE: captura do PLC Simulator Online;NÃO EXECUTADO
+T03;v1.0.0 - especificação;E2 ativo;Abrir G1;"SAFE=0; RUN=0; Y1=0; saídas=0";PENDENTE DE EXECUÇÃO;PENDENTE: captura do PLC Simulator Online;NÃO EXECUTADO
+T04;v1.0.0 - especificação;"E2 ativo; B3=0";Manter B3=0 por >=3s;"FAULT=1; saídas=0; alarme e timestamp";PENDENTE DE EXECUÇÃO;PENDENTE: captura do PLC Simulator Online;NÃO EXECUTADO
+T05;v1.0.0 - especificação;Falha registrada;"Repor SAFE; pulsar RESET; não pulsar START";"Sem religamento espontâneo; novo START exigido";PENDENTE DE EXECUÇÃO;PENDENTE: captura do PLC Simulator Online;NÃO EXECUTADO
+T06;v1.0.0 - especificação;Ciclo seguro em andamento;Indisponibilizar HMI/broker;"Controle local permanece seguro; HMI sinaliza dados inválidos";PENDENTE DE EXECUÇÃO;PENDENTE: captura do PLC Simulator Online;NÃO EXECUTADO
+T07;v1.0.0 - especificação;E2 ativo;Acionar B3 e depois B2;"Avanço para; retorno ocorre; E1 reinicia sem sobreposição";PENDENTE DE EXECUÇÃO;PENDENTE: captura do PLC Simulator Online;NÃO EXECUTADO
+T08;v1.0.0 - especificação;Modo manual, SAFE=1;"Solicitar avanço e retorno; depois abrir G1";"Movimentos individuais respeitam limites; G1 bloqueia ambos";PENDENTE DE EXECUÇÃO;PENDENTE: captura do PLC Simulator Online;NÃO EXECUTADO
