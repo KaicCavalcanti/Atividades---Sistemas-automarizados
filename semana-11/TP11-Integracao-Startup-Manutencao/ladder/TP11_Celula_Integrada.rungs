@@ -1,0 +1,307 @@
+version: 6
+aoi:
+  name: TP11_Celula_Integrada
+  description: Simulacao didatica de esteira M1 e cilindro Y1 Y2 com seguranca, etapas e timeout.
+  parameters:
+  - name: E0_OK
+    description: Emergencia liberada
+    usage: input
+    dataType: BOOL
+  - name: G1_OK
+    description: Protecao fechada
+    usage: input
+    dataType: BOOL
+  - name: START
+    description: Pulso de partida
+    usage: input
+    dataType: BOOL
+  - name: STOP
+    description: Solicitacao de parada
+    usage: input
+    dataType: BOOL
+  - name: RESET
+    description: Reconhecimento de falha
+    usage: input
+    dataType: BOOL
+  - name: AUTO
+    description: Modo automatico habilitado
+    usage: input
+    dataType: BOOL
+  - name: B1
+    description: Peca na estacao
+    usage: input
+    dataType: BOOL
+  - name: B2
+    description: Cilindro recuado
+    usage: input
+    dataType: BOOL
+  - name: B3
+    description: Cilindro avancado
+    usage: input
+    dataType: BOOL
+  - name: SAFE
+    description: Permissivos de seguranca
+    usage: output
+    dataType: BOOL
+  - name: RUN
+    description: Partida retida
+    usage: output
+    dataType: BOOL
+  - name: STEP_T
+    description: Etapa transporte
+    usage: output
+    dataType: BOOL
+  - name: STEP_A
+    description: Etapa avanco
+    usage: output
+    dataType: BOOL
+  - name: STEP_R
+    description: Etapa retorno
+    usage: output
+    dataType: BOOL
+  - name: M1
+    description: Motor esteira
+    usage: output
+    dataType: BOOL
+  - name: Y1
+    description: Solenoide avanco
+    usage: output
+    dataType: BOOL
+  - name: Y2
+    description: Solenoide retorno
+    usage: output
+    dataType: BOOL
+  - name: FAULT
+    description: Falha latched por timeout
+    usage: output
+    dataType: BOOL
+  localTags:
+  - name: TON_A
+    dataType: TIMER
+    defaultValue:
+      PRE: 3000
+  - name: TON_R
+    dataType: TIMER
+    defaultValue:
+      PRE: 3000
+  routines:
+    Logic:
+      type: ld
+      content: |-
+        XIC(E0_OK) XIC(G1_OK) XIO(FAULT) OTE(SAFE);
+        XIC(RESET) XIC(E0_OK) XIC(G1_OK) XIO(RUN) OTU(FAULT);
+        XIC(SAFE) XIO(STOP) XIC(AUTO) [XIC(START),XIC(RUN)] OTE(RUN);
+        XIC(RUN) XIC(START) XIC(B2) XIO(STEP_T) XIO(STEP_A) XIO(STEP_R) OTL(STEP_T);
+        XIC(RUN) XIC(STEP_T) XIC(B1) OTL(STEP_A);
+        XIC(STEP_T) XIC(B1) OTU(STEP_T);
+        XIC(RUN) XIC(STEP_A) XIC(B3) OTL(STEP_R);
+        XIC(STEP_A) XIC(B3) OTU(STEP_A);
+        XIC(RUN) XIC(STEP_R) XIC(B2) OTL(STEP_T);
+        XIC(STEP_R) XIC(B2) OTU(STEP_R);
+        XIC(STEP_A) XIO(B3) TON(TON_A,?,?);
+        XIC(STEP_R) XIO(B2) TON(TON_R,?,?);
+        [XIC(TON_A.DN),XIC(TON_R.DN)] OTL(FAULT);
+        [XIO(E0_OK),XIO(G1_OK),XIC(STOP),XIC(FAULT),XIO(AUTO)] OTU(STEP_T);
+        [XIO(E0_OK),XIO(G1_OK),XIC(STOP),XIC(FAULT),XIO(AUTO)] OTU(STEP_A);
+        [XIO(E0_OK),XIO(G1_OK),XIC(STOP),XIC(FAULT),XIO(AUTO)] OTU(STEP_R);
+        XIC(SAFE) XIC(RUN) XIC(AUTO) XIC(STEP_T) OTE(M1);
+        XIC(SAFE) XIC(RUN) XIC(AUTO) XIC(STEP_A) XIO(B3) XIO(Y2) OTE(Y1);
+        XIC(SAFE) XIC(RUN) XIC(AUTO) XIC(STEP_R) XIO(B2) XIO(Y1) OTE(Y2);
+tests: |
+  - name: T01 partida segura e transporte
+    steps:
+    - in:
+        E0_OK: 1
+        G1_OK: 1
+        AUTO: 1
+        B2: 1
+        START: 0
+      advance:
+        scans: 2
+      expect:
+        M1: 0
+        SAFE: 1
+    - in:
+        START: 1
+      advance:
+        scans: 2
+      expect:
+        RUN: 1
+        STEP_T: 1
+        M1: 1
+        Y1: 0
+        Y2: 0
+    - in:
+        START: 0
+      advance:
+        scans: 2
+      expect:
+        RUN: 1
+        M1: 1
+  - name: T02 deteccao B1 transfere para avanco
+    steps:
+    - in:
+        E0_OK: 1
+        G1_OK: 1
+        AUTO: 1
+        B2: 1
+        START: 1
+      advance:
+        scans: 2
+      expect:
+        M1: 1
+    - in:
+        START: 0
+        B1: 1
+        B2: 0
+      advance:
+        scans: 2
+      expect:
+        M1: 0
+        STEP_A: 1
+        Y1: 1
+        Y2: 0
+  - name: T03 B3 inicia retorno e B2 reinicia transporte
+    steps:
+    - in:
+        E0_OK: 1
+        G1_OK: 1
+        AUTO: 1
+        B2: 1
+        START: 1
+      advance:
+        scans: 2
+      expect:
+        M1: 1
+    - in:
+        START: 0
+        B1: 1
+        B2: 0
+      advance:
+        scans: 2
+      expect:
+        Y1: 1
+    - in:
+        B1: 0
+        B3: 1
+      advance:
+        scans: 2
+      expect:
+        STEP_R: 1
+        Y1: 0
+        Y2: 1
+    - in:
+        B3: 0
+        B2: 1
+      advance:
+        scans: 2
+      expect:
+        STEP_T: 1
+        STEP_R: 0
+        M1: 1
+        Y2: 0
+  - name: T04 emergencia abre e nao reinicia automaticamente
+    steps:
+    - in:
+        E0_OK: 1
+        G1_OK: 1
+        AUTO: 1
+        B2: 1
+        START: 1
+      advance:
+        scans: 2
+      expect:
+        M1: 1
+    - in:
+        START: 0
+        E0_OK: 0
+      advance:
+        scans: 2
+      expect:
+        SAFE: 0
+        RUN: 0
+        M1: 0
+        Y1: 0
+        Y2: 0
+    - in:
+        E0_OK: 1
+      advance:
+        scans: 2
+      expect:
+        SAFE: 1
+        RUN: 0
+        M1: 0
+  - name: T05 timeout no avanco e reset sem auto restart
+    steps:
+    - in:
+        E0_OK: 1
+        G1_OK: 1
+        AUTO: 1
+        B2: 1
+        START: 1
+      advance:
+        scans: 2
+      expect:
+        M1: 1
+    - in:
+        START: 0
+        B1: 1
+        B2: 0
+      advance:
+        scans: 2
+      expect:
+        Y1: 1
+    - advance:
+        time: 3500ms
+      expect:
+        FAULT: 1
+        RUN: 0
+        Y1: 0
+        Y2: 0
+        M1: 0
+    - in:
+        B1: 0
+        B2: 1
+        RESET: 1
+      advance:
+        scans: 3
+      expect:
+        FAULT: 0
+        RUN: 0
+        M1: 0
+    - in:
+        RESET: 0
+        START: 1
+      advance:
+        scans: 3
+      expect:
+        RUN: 1
+        M1: 1
+  - name: T06 protecao G1 aberta bloqueia saidas
+    steps:
+    - in:
+        E0_OK: 1
+        G1_OK: 1
+        AUTO: 1
+        B2: 1
+        START: 1
+      advance:
+        scans: 2
+      expect:
+        M1: 1
+    - in:
+        START: 0
+        G1_OK: 0
+      advance:
+        scans: 2
+      expect:
+        SAFE: 0
+        M1: 0
+        RUN: 0
+    - in:
+        G1_OK: 1
+      advance:
+        scans: 2
+      expect:
+        M1: 0
+        RUN: 0

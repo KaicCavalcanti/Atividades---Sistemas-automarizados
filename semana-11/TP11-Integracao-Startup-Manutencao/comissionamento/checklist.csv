@@ -1,0 +1,10 @@
+﻿Fase;Verificação;Critério de aceite;Evidência;Situação
+Inspeção;Conferir lista E/S, esquemas, pressão e proteções;Sem pendência crítica;A anexar;NÃO EXECUTADO
+Energização;Confirmar alimentação e diagnósticos;Fontes e módulos estáveis;A anexar;NÃO EXECUTADO
+Entradas;Atuar E0, G1, B1, B2, B3;Somente ponto esperado muda;A anexar;NÃO EXECUTADO
+Saídas;Pulsar isoladamente M1, Y1, Y2;Sentido e retorno corretos;A anexar;NÃO EXECUTADO
+Modo manual;Comandar cada atuador respeitando limites;SAFE prioritário;A anexar;NÃO EXECUTADO
+Automático;Executar etapas E1, E2, E3;Ciclo sem sobreposições;A anexar;NÃO EXECUTADO
+Falhas;Abrir G1 e simular timeout;"Saídas zeradas; FAULT sinalizado";A anexar;NÃO EXECUTADO
+Integração;Desligar HMI/rede/broker;Controle local mantém estado definido;A anexar;NÃO EXECUTADO
+Aceite;Revisar testes e fechar versão;Evidências, responsável e pendências registrados;A anexar;NÃO EXECUTADO

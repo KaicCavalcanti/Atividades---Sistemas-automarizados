@@ -1,0 +1,6 @@
+﻿Ciclo;Evento;STEP_T;STEP_A;STEP_R;M1;Y1;Y2;FAULT;Classificação
+0;"SAFE=RUN=B2=1; AUTO";1;0;0;1;0;0;0;Esperado ilustrativo
+1;B1 detecta peça;0;1;0;0;1;0;0;Esperado ilustrativo
+2;B3 detecta avançado;0;0;1;0;0;1;0;Esperado ilustrativo
+3;B2 detecta recuado;1;0;0;1;0;0;0;Esperado ilustrativo
+4;G1 aberta;0;0;0;0;0;0;0;"Esperado ilustrativo; parada intertravada"
